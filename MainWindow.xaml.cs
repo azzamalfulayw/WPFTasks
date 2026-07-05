@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using ThreeTasksWpfApp.Views;
 
 namespace ThreeTasksWpfApp
 {
@@ -20,11 +21,7 @@ namespace ThreeTasksWpfApp
 
         private void Task1Button_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Task 1 - Temperature Converter will be added next.",
-                "Coming Soon",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            new TemperatureWindow().ShowDialog();
         }
 
         private void Task2Button_Click(object sender, RoutedEventArgs e)

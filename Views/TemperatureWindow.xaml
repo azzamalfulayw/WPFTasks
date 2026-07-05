@@ -1,0 +1,68 @@
+<Window x:Class="ThreeTasksWpfApp.Views.TemperatureWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Task 1 - Temperature Converter"
+        Height="420"
+        Width="520"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Grid Background="#EEF2F7">
+        <Border Width="390"
+                Padding="30"
+                Background="White"
+                CornerRadius="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+            <StackPanel>
+                <TextBlock Text="Temperature Converter"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="#0F172A"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,8"/>
+
+                <TextBlock Text="Convert Fahrenheit to Celsius or Celsius to Fahrenheit"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           FontSize="14"
+                           Foreground="#64748B"
+                           Margin="0,0,0,28"/>
+
+                <TextBlock Text="Enter temperature"
+                           FontSize="14"
+                           Foreground="#334155"
+                           Margin="0,0,0,6"/>
+
+                <TextBox x:Name="TemperatureTextBox"
+                         Height="40"
+                         FontSize="16"
+                         Padding="10,6"
+                         Margin="0,0,0,16"/>
+
+                <Button Content="Fahrenheit to Celsius"
+                        Height="42"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Margin="0,0,0,10"
+                        Click="FahrenheitToCelsius_Click"/>
+
+                <Button Content="Celsius to Fahrenheit"
+                        Height="42"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Click="CelsiusToFahrenheit_Click"/>
+
+                <TextBlock x:Name="ResultTextBlock"
+                           Text=""
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="#2563EB"
+                           TextAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Margin="0,28,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

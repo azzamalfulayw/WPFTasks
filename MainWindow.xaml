@@ -56,7 +56,7 @@
                         Background="#7C3AED"
                         Click="Task3Button_Click"/>
 
-                <TextBlock Text="Azzam Alfulayw"
+                <TextBlock Text="WPF • SQL Server • MVVM"
                            FontSize="13"
                            Foreground="#94A3B8"
                            HorizontalAlignment="Center"

@@ -123,3 +123,6 @@ C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\refint\
 C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\ThreeTasksWpfApp.pdb
 C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\ThreeTasksWpfApp.genruntimeconfig.cache
 C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\ref\ThreeTasksWpfApp.dll
+C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\Views\TemperatureWindow.baml
+C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\Views\TemperatureWindow.g.cs
+C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\ThreeTasksWpfApp.sourcelink.json
