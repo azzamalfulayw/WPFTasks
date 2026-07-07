@@ -1,4 +1,4 @@
-﻿<Window x:Class="ThreeTasksWpfApp.MainWindow"
+<Window x:Class="ThreeTasksWpfApp.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Three Tasks WPF App"
@@ -14,7 +14,7 @@
             <Setter Property="FontSize" Value="16"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Background" Value="#EF4444"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
         </Style>
@@ -48,15 +48,15 @@
 
                 <Button Content="Task 2 - Employee CRUD"
                         Style="{StaticResource TaskButtonStyle}"
-                        Background="#0F766E"
+                        Background="#DC2626"
                         Click="Task2Button_Click"/>
 
                 <Button Content="Task 3 - Employee DataGrid MVVM"
                         Style="{StaticResource TaskButtonStyle}"
-                        Background="#7C3AED"
+                        Background="#991B1B"
                         Click="Task3Button_Click"/>
 
-                <TextBlock Text="WPF • SQL Server • MVVM"
+                <TextBlock Text="Azzam Alfulayw"
                            FontSize="13"
                            Foreground="#94A3B8"
                            HorizontalAlignment="Center"
