@@ -26,11 +26,7 @@ namespace ThreeTasksWpfApp
 
         private void Task2Button_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Task 2 - Employee CRUD will be added later.",
-                "Coming Soon",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            new EmployeeCrudWindow().ShowDialog();
         }
 
         private void Task3Button_Click(object sender, RoutedEventArgs e)
