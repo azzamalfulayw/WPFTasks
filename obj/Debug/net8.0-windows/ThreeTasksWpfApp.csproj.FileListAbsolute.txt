@@ -128,3 +128,5 @@ C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\Views\T
 C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\ThreeTasksWpfApp.sourcelink.json
 C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\Views\EmployeeCrudWindow.baml
 C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\Views\EmployeeCrudWindow.g.cs
+C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\Views\EmployeeMvvmWindow.baml
+C:\Users\Asus\OneDrive\Desktop\ThreeTasksWpfApp\obj\Debug\net8.0-windows\Views\EmployeeMvvmWindow.g.cs

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ThreeTasksWpfApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d715b4121d589aeac6d5f573fa30fcfd01b32e69")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f56696adbdd2143db94a1d259870b44f0b5638a5")]
 [assembly: System.Reflection.AssemblyProductAttribute("ThreeTasksWpfApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ThreeTasksWpfApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
