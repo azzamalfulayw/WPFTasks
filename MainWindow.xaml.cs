@@ -31,11 +31,7 @@ namespace ThreeTasksWpfApp
 
         private void Task3Button_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(
-                "Task 3 - Employee DataGrid with MVVM will be added later.",
-                "Coming Soon",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            new EmployeeMvvmWindow().ShowDialog();
         }
     }
 }

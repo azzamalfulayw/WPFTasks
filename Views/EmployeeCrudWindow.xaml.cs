@@ -1,9 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+using System;
 using System.Linq;
 using System.Windows;
-using System.Windows.Controls;
 using ThreeTasksWpfApp.Data;
 using ThreeTasksWpfApp.Models;
+using System.Net.Mail;
 
 namespace ThreeTasksWpfApp.Views
 {
@@ -19,17 +20,7 @@ namespace ThreeTasksWpfApp.Views
             using var db = new AppDbContext();
             db.Database.EnsureCreated();
 
-            LoadEmployees();
-        }
-
-        private void LoadEmployees()
-        {
-            using var db = new AppDbContext();
-
-            EmployeeGrid.ItemsSource = db.Employees
-                                         .AsNoTracking()
-                                         .OrderBy(e => e.Id)
-                                         .ToList();
+            ShowAllEmployees();
         }
 
         private void Add_Click(object sender, RoutedEventArgs e)
@@ -48,36 +39,74 @@ namespace ThreeTasksWpfApp.Views
             };
 
             using var db = new AppDbContext();
-
             db.Employees.Add(employee);
             db.SaveChanges();
 
-            LoadEmployees();
-            ClearForm();
+            IdTextBox.Text = employee.Id.ToString();
 
-            MessageBox.Show("Employee added successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            ShowAllEmployees();
+
+            MessageBox.Show(
+                $"Employee added successfully. Employee ID is {employee.Id}.",
+                "Success",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
 
-        private void Update_Click(object sender, RoutedEventArgs e)
+        private void Retrieve_Click(object sender, RoutedEventArgs e)
         {
-            if (EmployeeGrid.SelectedItem is not Employee selectedEmployee)
-            {
-                MessageBox.Show("Please select an employee to update.", "No Selection", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            if (!ValidateForm(out decimal salary))
+            if (!TryGetEmployeeId(out int employeeId))
             {
                 return;
             }
 
             using var db = new AppDbContext();
 
-            var employee = db.Employees.Find(selectedEmployee.Id);
+            var employee = db.Employees
+                             .AsNoTracking()
+                             .FirstOrDefault(e => e.Id == employeeId);
 
             if (employee == null)
             {
-                MessageBox.Show("Employee not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    "Employee not found.",
+                    "Not Found",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            FillForm(employee);
+
+            EmployeesOutputTextBox.Text =
+                $"Retrieved Employee:\nID: {employee.Id}\nName: {employee.Name}\nEmail: {employee.Email}\nDepartment: {employee.Department}\nSalary: {employee.Salary}";
+        }
+
+        private void Update_Click(object sender, RoutedEventArgs e)
+        {
+            if (!TryGetEmployeeId(out int employeeId))
+            {
+                return;
+            }
+
+            if (!ValidateForm(out decimal salary, employeeId))
+            {
+                return;
+            }
+
+            using var db = new AppDbContext();
+
+            var employee = db.Employees.Find(employeeId);
+
+            if (employee == null)
+            {
+                MessageBox.Show(
+                    "Employee not found.",
+                    "Not Found",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
                 return;
             }
 
@@ -88,17 +117,19 @@ namespace ThreeTasksWpfApp.Views
 
             db.SaveChanges();
 
-            LoadEmployees();
-            ClearForm();
+            ShowAllEmployees();
 
-            MessageBox.Show("Employee updated successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(
+                "Employee updated successfully.",
+                "Success",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
 
         private void Delete_Click(object sender, RoutedEventArgs e)
         {
-            if (EmployeeGrid.SelectedItem is not Employee selectedEmployee)
+            if (!TryGetEmployeeId(out int employeeId))
             {
-                MessageBox.Show("Please select an employee to delete.", "No Selection", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -115,28 +146,35 @@ namespace ThreeTasksWpfApp.Views
 
             using var db = new AppDbContext();
 
-            var employee = db.Employees.Find(selectedEmployee.Id);
+            var employee = db.Employees.Find(employeeId);
 
             if (employee == null)
             {
-                MessageBox.Show("Employee not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    "Employee not found.",
+                    "Not Found",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
                 return;
             }
 
             db.Employees.Remove(employee);
             db.SaveChanges();
 
-            LoadEmployees();
             ClearForm();
+            ShowAllEmployees();
 
-            MessageBox.Show("Employee deleted successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(
+                "Employee deleted successfully.",
+                "Success",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
 
-        private void Retrieve_Click(object sender, RoutedEventArgs e)
+        private void ShowAll_Click(object sender, RoutedEventArgs e)
         {
-            LoadEmployees();
-
-            MessageBox.Show("Employees retrieved successfully.", "Retrieved", MessageBoxButton.OK, MessageBoxImage.Information);
+            ShowAllEmployees();
         }
 
         private void Clear_Click(object sender, RoutedEventArgs e)
@@ -144,42 +182,112 @@ namespace ThreeTasksWpfApp.Views
             ClearForm();
         }
 
-        private void EmployeeGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void ShowAllEmployees()
         {
-            if (EmployeeGrid.SelectedItem is Employee employee)
+            using var db = new AppDbContext();
+
+            var employees = db.Employees
+                              .AsNoTracking()
+                              .OrderBy(e => e.Id)
+                              .ToList();
+
+            if (!employees.Any())
             {
-                NameTextBox.Text = employee.Name;
-                EmailTextBox.Text = employee.Email;
-                DepartmentTextBox.Text = employee.Department;
-                SalaryTextBox.Text = employee.Salary.ToString();
+                EmployeesOutputTextBox.Text = "No employees found.";
+                return;
             }
+
+            EmployeesOutputTextBox.Text = string.Join(
+                Environment.NewLine,
+                employees.Select(e =>
+                    $"ID: {e.Id} | {e.Name} | {e.Email} | {e.Department} | Salary: {e.Salary}"));
         }
 
-        private bool ValidateForm(out decimal salary)
+        private void FillForm(Employee employee)
+        {
+            IdTextBox.Text = employee.Id.ToString();
+            NameTextBox.Text = employee.Name;
+            EmailTextBox.Text = employee.Email;
+            DepartmentTextBox.Text = employee.Department;
+            SalaryTextBox.Text = employee.Salary.ToString();
+        }
+
+        private bool TryGetEmployeeId(out int employeeId)
+        {
+            if (!int.TryParse(IdTextBox.Text, out employeeId) || employeeId <= 0)
+            {
+                MessageBox.Show(
+                    "Please enter a valid Employee ID.",
+                    "Validation",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return false;
+            }
+
+            return true;
+        }
+
+        private bool ValidateForm(out decimal salary, int? employeeIdToIgnore = null)
         {
             salary = 0;
 
-            if (string.IsNullOrWhiteSpace(NameTextBox.Text))
+            string name = NameTextBox.Text.Trim();
+            string email = EmailTextBox.Text.Trim();
+            string department = DepartmentTextBox.Text.Trim();
+
+            if (name.Length < 2)
             {
-                MessageBox.Show("Please enter employee name.", "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    "Employee name must be at least 2 characters.",
+                    "Validation",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(EmailTextBox.Text))
+            if (!IsValidEmail(email))
             {
-                MessageBox.Show("Please enter employee email.", "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    "Please enter a valid email address.",
+                    "Validation",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(DepartmentTextBox.Text))
+            if (IsEmailAlreadyUsed(email, employeeIdToIgnore))
             {
-                MessageBox.Show("Please enter employee department.", "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    "This email is already used by another employee.",
+                    "Validation",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
                 return false;
             }
 
-            if (!decimal.TryParse(SalaryTextBox.Text, out salary))
+            if (string.IsNullOrWhiteSpace(department))
             {
-                MessageBox.Show("Please enter a valid salary.", "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    "Please enter employee department.",
+                    "Validation",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return false;
+            }
+
+            if (!decimal.TryParse(SalaryTextBox.Text, out salary) || salary <= 0)
+            {
+                MessageBox.Show(
+                    "Please enter a valid salary greater than 0.",
+                    "Validation",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
                 return false;
             }
 
@@ -188,12 +296,42 @@ namespace ThreeTasksWpfApp.Views
 
         private void ClearForm()
         {
+            IdTextBox.Clear();
             NameTextBox.Clear();
             EmailTextBox.Clear();
             DepartmentTextBox.Clear();
             SalaryTextBox.Clear();
+        }
 
-            EmployeeGrid.SelectedItem = null;
+        private static bool IsValidEmail(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                return false;
+            }
+
+            try
+            {
+                var mailAddress = new MailAddress(email.Trim());
+
+                return mailAddress.Address.Equals(email.Trim(), StringComparison.OrdinalIgnoreCase)
+                    && mailAddress.Host.Contains('.');
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static bool IsEmailAlreadyUsed(string email, int? employeeIdToIgnore = null)
+        {
+            string normalizedEmail = email.Trim().ToLower();
+
+            using var db = new AppDbContext();
+
+            return db.Employees.Any(e =>
+                e.Email.Trim().ToLower() == normalizedEmail &&
+                (!employeeIdToIgnore.HasValue || e.Id != employeeIdToIgnore.Value));
         }
     }
 }
